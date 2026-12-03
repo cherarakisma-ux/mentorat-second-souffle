@@ -1,0 +1,22 @@
+name: Compteur des appels de clarté
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  compteur:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/compteur.py
+        env:
+          CALENDLY_TOKEN: ${{ secrets.CALENDLY_TOKEN }}
+      - run: |
+          if ! git diff --quiet places-mentorat.json; then
+            git config user.name "compteur"
+            git config user.email "actions@users.noreply.github.com"
+            git commit -am "Compteur mis à jour"
+            git push
+          fi

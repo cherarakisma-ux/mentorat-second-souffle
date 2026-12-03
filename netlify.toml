@@ -1,0 +1,7 @@
+[build]
+  publish = "."
+  ignore = "exit 1"
+[[headers]]
+  for = "/places-mentorat.json"
+  [headers.values]
+    Cache-Control = "no-cache"
