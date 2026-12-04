@@ -1,7 +1,7 @@
 name: Compteur des appels de clarté
 on:
   schedule:
-    - cron: "*/15 * * * *"
+    - cron: "7,37 * * * *"
   workflow_dispatch:
 permissions:
   contents: write
@@ -10,7 +10,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: python3 scripts/compteur.py
+      - run: |
+          if [ -z "$CALENDLY_TOKEN" ]; then echo "Pas de token Calendly : rien à faire"; exit 0; fi
+          python3 scripts/compteur.py
         env:
           CALENDLY_TOKEN: ${{ secrets.CALENDLY_TOKEN }}
       - run: |
